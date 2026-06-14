@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body{
+            background-color:#3e2723;
+            background:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTua0j8kP9vPhdFLRkfKdljqsH6uf_ma5L3eA&s");
+            background-size: cover;
+            position:relative;
+        }
+        h1{
+            text-align: center;
+            color:white;
+            margin:35px;
+            font-family: "Arial Black";
+            font-size:170%;
+        }
+        form{
+            text-align: center;
+            color:#3e2723;
+            background-color: bisque;
+            font-family: "Fira Code Retina";
+            font-size: large;
+            width: 50%;
+            margin:20px auto;
+            padding: 15px;
+            border-radius:20px;
+
+        }
+        ul{
+            color:bisque;
+        }
+    </style>
+</head>
+<body>
+<h1>🍵KARUPATTI KAPI😋</h1>
+<form id="coffeeform">
+    Enter the Customer Name:<input id="name">
+    <br>
+    Enter the coffee type:<input id="coffeetype">
+    <br>
+    <br>
+    <button type ="submit">CLICK</button>
+</form>
+<ul id="Coffeelist"></ul>
+<script>
+    const form = document.getElementById("coffeeform");
+    const list = document.getElementById("Coffeelist");
+    fetch("/coffee")//get request to the api
+        .then(res=> res.json())
+        .then(data=> data.forEach(c=>addcoffee(c)));
+    form.addEventListener("submit",e=>
+    {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        const type = document.getElementById("coffeetype").value;
+        const coffee = {
+            customerName: name,
+            type: type
+        };
+
+        fetch("/coffee", {
+            method: "POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(coffee)
+
+        })
+            .then(res => res.json())
+            .then(c => addcoffee(c));
+        form.reset();
+    });
+    function addcoffee(coffee){
+        const li = document.createElement("li");//create lidt item
+        li.textContent=coffee.id+"-"+coffee.customerName+"-"+coffee.type;
+        list.appendChild(li); //add item to coffeelist
+    }
+</script>
+</body>
+</html>
